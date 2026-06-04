@@ -925,6 +925,28 @@ export const ClaimFreeTrialResponse = zod.object({
 
 
 /**
+ * @summary Look up a public social media profile
+ */
+export const GetSocialProfileQueryParams = zod.object({
+  "platform": zod.coerce.string(),
+  "username": zod.coerce.string()
+})
+
+export const GetSocialProfileResponse = zod.object({
+  "platform": zod.string(),
+  "username": zod.string(),
+  "found": zod.boolean(),
+  "displayName": zod.string().nullish(),
+  "bio": zod.string().nullish(),
+  "profilePic": zod.string().nullish(),
+  "followerCount": zod.number().nullish(),
+  "followingCount": zod.number().nullish(),
+  "postCount": zod.number().nullish(),
+  "verified": zod.boolean().optional()
+})
+
+
+/**
  * @summary Payment gateway webhook
  */
 export const PaymentWebhookParams = zod.object({

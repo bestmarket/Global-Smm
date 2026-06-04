@@ -30,6 +30,7 @@ import type {
   Gateway,
   GatewayInput,
   GatewayRevenue,
+  GetSocialProfileParams,
   HealthStatus,
   ListCategoriesParams,
   ListOffersParams,
@@ -50,6 +51,7 @@ import type {
   ProviderInput,
   SeoPage,
   SeoPageInput,
+  SocialProfile,
   Ticket,
   TicketInput,
   TicketReply
@@ -3270,6 +3272,90 @@ export const useClaimFreeTrial = <TError = ErrorType<void>,
       > => {
       return useMutation(getClaimFreeTrialMutationOptions(options));
     }
+
+export const getGetSocialProfileUrl = (params: GetSocialProfileParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/social/profile?${stringifiedParams}` : `/api/social/profile`
+}
+
+/**
+ * @summary Look up a public social media profile
+ */
+export const getSocialProfile = async (params: GetSocialProfileParams, options?: RequestInit): Promise<SocialProfile> => {
+
+  return customFetch<SocialProfile>(getGetSocialProfileUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSocialProfileQueryKey = (params?: GetSocialProfileParams,) => {
+    return [
+    `/api/social/profile`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetSocialProfileQueryOptions = <TData = Awaited<ReturnType<typeof getSocialProfile>>, TError = ErrorType<unknown>>(params: GetSocialProfileParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSocialProfile>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSocialProfileQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSocialProfile>>> = ({ signal }) => getSocialProfile(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSocialProfile>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetSocialProfileQueryResult = NonNullable<Awaited<ReturnType<typeof getSocialProfile>>>
+export type GetSocialProfileQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Look up a public social media profile
+ */
+
+export function useGetSocialProfile<TData = Awaited<ReturnType<typeof getSocialProfile>>, TError = ErrorType<unknown>>(
+ params: GetSocialProfileParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSocialProfile>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetSocialProfileQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getPaymentWebhookUrl = (gateway: string,) => {
 

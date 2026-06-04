@@ -259,6 +259,25 @@ export interface FreeTrialResult {
   followersDelivered: number;
 }
 
+export interface SocialProfile {
+  platform: string;
+  username: string;
+  found: boolean;
+  /** @nullable */
+  displayName?: string | null;
+  /** @nullable */
+  bio?: string | null;
+  /** @nullable */
+  profilePic?: string | null;
+  /** @nullable */
+  followerCount?: number | null;
+  /** @nullable */
+  followingCount?: number | null;
+  /** @nullable */
+  postCount?: number | null;
+  verified?: boolean;
+}
+
 export type ListCategoriesParams = {
 platformId?: number;
 };
@@ -282,5 +301,10 @@ country?: string;
 
 export type ListTicketsParams = {
 status?: string;
+};
+
+export type GetSocialProfileParams = {
+platform: string;
+username: string;
 };
 

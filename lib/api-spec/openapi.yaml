@@ -31,6 +31,8 @@ tags:
     description: Admin dashboard metrics
   - name: trial
     description: Free trial
+  - name: social
+    description: Social profile lookup
 
 paths:
   /healthz:
@@ -821,6 +823,30 @@ paths:
         "409":
           description: Trial already claimed
 
+  /social/profile:
+    get:
+      operationId: getSocialProfile
+      tags: [social]
+      summary: Look up a public social media profile
+      parameters:
+        - name: platform
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: username
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Profile data (found may be false if not resolvable)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialProfile"
+
   /payments/webhook/{gateway}:
     post:
       operationId: paymentWebhook
@@ -1252,3 +1278,28 @@ components:
           type: string
         followersDelivered:
           type: integer
+
+    SocialProfile:
+      type: object
+      required: [platform, username, found]
+      properties:
+        platform:
+          type: string
+        username:
+          type: string
+        found:
+          type: boolean
+        displayName:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        profilePic:
+          type: ["string", "null"]
+        followerCount:
+          type: ["integer", "null"]
+        followingCount:
+          type: ["integer", "null"]
+        postCount:
+          type: ["integer", "null"]
+        verified:
+          type: boolean

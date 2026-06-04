@@ -1,5 +1,6 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
@@ -9,6 +10,7 @@ import OrderPage from "@/pages/order";
 import TrackPage from "@/pages/track";
 import FreeTrialPage from "@/pages/free-trial";
 import SupportPage from "@/pages/support";
+import GuidePage from "@/pages/guide";
 import AdminLoginPage from "@/pages/admin/login";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminOrders from "@/pages/admin/orders";
@@ -28,6 +30,14 @@ const queryClient = new QueryClient({
   },
 });
 
+function AdminRoute({ children }: { children: React.ReactNode }) {
+  return (
+    <AdminGuard>
+      <AdminLayout>{children}</AdminLayout>
+    </AdminGuard>
+  );
+}
+
 function Router() {
   return (
     <Switch>
@@ -37,96 +47,37 @@ function Router() {
       <Route path="/track" component={TrackPage} />
       <Route path="/free-trial" component={FreeTrialPage} />
       <Route path="/support" component={SupportPage} />
+      <Route path="/guide/:slug" component={GuidePage} />
       <Route path="/admin/login" component={AdminLoginPage} />
       <Route path="/admin">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminDashboard />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminDashboard /></AdminRoute>}
       </Route>
       <Route path="/admin/dashboard">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminDashboard />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminDashboard /></AdminRoute>}
       </Route>
       <Route path="/admin/orders">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminOrders />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminOrders /></AdminRoute>}
       </Route>
       <Route path="/admin/offers">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminOffers />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminOffers /></AdminRoute>}
       </Route>
       <Route path="/admin/platforms">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminPlatforms />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminPlatforms /></AdminRoute>}
       </Route>
       <Route path="/admin/categories">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminCategories />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminCategories /></AdminRoute>}
       </Route>
       <Route path="/admin/providers">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminProviders />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminProviders /></AdminRoute>}
       </Route>
       <Route path="/admin/gateways">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminGateways />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminGateways /></AdminRoute>}
       </Route>
       <Route path="/admin/seo">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminSeo />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminSeo /></AdminRoute>}
       </Route>
       <Route path="/admin/tickets">
-        {() => (
-          <AdminGuard>
-            <AdminLayout>
-              <AdminTickets />
-            </AdminLayout>
-          </AdminGuard>
-        )}
+        {() => <AdminRoute><AdminTickets /></AdminRoute>}
       </Route>
       <Route component={NotFound} />
     </Switch>
@@ -135,14 +86,16 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
   );
 }
 
