@@ -1,22 +1,43 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SMM Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Admin authentication
+  - name: platforms
+    description: Social media platforms
+  - name: categories
+    description: Service categories
+  - name: offers
+    description: Service offers/packages
+  - name: orders
+    description: Customer orders
+  - name: providers
+    description: SMM providers
+  - name: gateways
+    description: Payment gateway settings
+  - name: seo
+    description: SEO pages
+  - name: tickets
+    description: Support tickets
+  - name: dashboard
+    description: Admin dashboard metrics
+  - name: trial
+    description: Free trial
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +45,1210 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/login:
+    post:
+      operationId: adminLogin
+      tags: [auth]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: adminLogout
+      tags: [auth]
+      summary: Admin logout
+      responses:
+        "200":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getAdminMe
+      tags: [auth]
+      summary: Get current admin
+      responses:
+        "200":
+          description: Current admin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+        "401":
+          description: Unauthenticated
+
+  /platforms:
+    get:
+      operationId: listPlatforms
+      tags: [platforms]
+      summary: List all social platforms
+      responses:
+        "200":
+          description: List of platforms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Platform"
+    post:
+      operationId: createPlatform
+      tags: [platforms]
+      summary: Create a platform
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlatformInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Platform"
+
+  /platforms/{id}:
+    put:
+      operationId: updatePlatform
+      tags: [platforms]
+      summary: Update a platform
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlatformInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Platform"
+    delete:
+      operationId: deletePlatform
+      tags: [platforms]
+      summary: Delete a platform
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List categories
+      parameters:
+        - name: platformId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [categories]
+      summary: Create a category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  /categories/{id}:
+    put:
+      operationId: updateCategory
+      tags: [categories]
+      summary: Update a category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+    delete:
+      operationId: deleteCategory
+      tags: [categories]
+      summary: Delete a category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /offers:
+    get:
+      operationId: listOffers
+      tags: [offers]
+      summary: List offers
+      parameters:
+        - name: categoryId
+          in: query
+          schema:
+            type: integer
+        - name: platformId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of offers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Offer"
+    post:
+      operationId: createOffer
+      tags: [offers]
+      summary: Create an offer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OfferInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Offer"
+
+  /offers/{id}:
+    get:
+      operationId: getOffer
+      tags: [offers]
+      summary: Get offer by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Offer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Offer"
+    put:
+      operationId: updateOffer
+      tags: [offers]
+      summary: Update an offer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OfferInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Offer"
+    delete:
+      operationId: deleteOffer
+      tags: [offers]
+      summary: Delete an offer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [orders]
+      summary: List orders
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: email
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of orders
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderList"
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Place an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [orders]
+      summary: Get order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    patch:
+      operationId: updateOrderStatus
+      tags: [orders]
+      summary: Update order status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderStatusUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /providers:
+    get:
+      operationId: listProviders
+      tags: [providers]
+      summary: List SMM providers
+      responses:
+        "200":
+          description: List of providers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Provider"
+    post:
+      operationId: createProvider
+      tags: [providers]
+      summary: Create a provider
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Provider"
+
+  /providers/{id}:
+    put:
+      operationId: updateProvider
+      tags: [providers]
+      summary: Update a provider
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Provider"
+    delete:
+      operationId: deleteProvider
+      tags: [providers]
+      summary: Delete a provider
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /gateways:
+    get:
+      operationId: listGateways
+      tags: [gateways]
+      summary: List gateway settings
+      responses:
+        "200":
+          description: List of gateways
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Gateway"
+    post:
+      operationId: createGateway
+      tags: [gateways]
+      summary: Create gateway settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GatewayInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Gateway"
+
+  /gateways/{id}:
+    put:
+      operationId: updateGateway
+      tags: [gateways]
+      summary: Update gateway settings
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GatewayInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Gateway"
+
+  /seo:
+    get:
+      operationId: listSeoPages
+      tags: [seo]
+      summary: List SEO pages
+      parameters:
+        - name: platformId
+          in: query
+          schema:
+            type: integer
+        - name: country
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of SEO pages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SeoPage"
+    post:
+      operationId: createSeoPage
+      tags: [seo]
+      summary: Create an SEO page
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SeoPageInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoPage"
+
+  /seo/{id}:
+    get:
+      operationId: getSeoPage
+      tags: [seo]
+      summary: Get SEO page
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SEO page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoPage"
+    put:
+      operationId: updateSeoPage
+      tags: [seo]
+      summary: Update SEO page
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SeoPageInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoPage"
+    delete:
+      operationId: deleteSeoPage
+      tags: [seo]
+      summary: Delete SEO page
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /seo/slug/{slug}:
+    get:
+      operationId: getSeoPageBySlug
+      tags: [seo]
+      summary: Get SEO page by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: SEO page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoPage"
+
+  /tickets:
+    get:
+      operationId: listTickets
+      tags: [tickets]
+      summary: List support tickets
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of tickets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ticket"
+    post:
+      operationId: createTicket
+      tags: [tickets]
+      summary: Submit a support ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+
+  /tickets/{id}:
+    get:
+      operationId: getTicket
+      tags: [tickets]
+      summary: Get ticket
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ticket
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+    patch:
+      operationId: replyToTicket
+      tags: [tickets]
+      summary: Reply to or update a ticket
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketReply"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+
+  /dashboard/metrics:
+    get:
+      operationId: getDashboardMetrics
+      tags: [dashboard]
+      summary: Get admin dashboard metrics
+      responses:
+        "200":
+          description: Dashboard metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardMetrics"
+
+  /dashboard/recent-orders:
+    get:
+      operationId: getRecentOrders
+      tags: [dashboard]
+      summary: Get recent orders for dashboard
+      responses:
+        "200":
+          description: Recent orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+
+  /dashboard/order-stats:
+    get:
+      operationId: getOrderStats
+      tags: [dashboard]
+      summary: Get order stats grouped by status
+      responses:
+        "200":
+          description: Order stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OrderStat"
+
+  /dashboard/revenue-by-gateway:
+    get:
+      operationId: getRevenueByGateway
+      tags: [dashboard]
+      summary: Get revenue grouped by payment gateway
+      responses:
+        "200":
+          description: Revenue by gateway
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GatewayRevenue"
+
+  /free-trial:
+    post:
+      operationId: claimFreeTrial
+      tags: [trial]
+      summary: Claim free trial (10 followers)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FreeTrialInput"
+      responses:
+        "200":
+          description: Trial claimed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FreeTrialResult"
+        "409":
+          description: Trial already claimed
+
+  /payments/webhook/{gateway}:
+    post:
+      operationId: paymentWebhook
+      tags: [orders]
+      summary: Payment gateway webhook
+      parameters:
+        - name: gateway
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Webhook received
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+        admin:
+          $ref: "#/components/schemas/AdminUser"
+
+    AdminUser:
+      type: object
+      required: [id, email, createdAt]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        createdAt:
+          type: string
+
+    Platform:
+      type: object
+      required: [id, slug, displayName]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        displayName:
+          type: string
+        iconSvgPath:
+          type: ["string", "null"]
+
+    PlatformInput:
+      type: object
+      required: [slug, displayName]
+      properties:
+        slug:
+          type: string
+        displayName:
+          type: string
+        iconSvgPath:
+          type: ["string", "null"]
+
+    Category:
+      type: object
+      required: [id, platformId, name, slug]
+      properties:
+        id:
+          type: integer
+        platformId:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        platform:
+          $ref: "#/components/schemas/Platform"
+
+    CategoryInput:
+      type: object
+      required: [platformId, name, slug]
+      properties:
+        platformId:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+
+    Offer:
+      type: object
+      required: [id, categoryId, title, minQuantity, maxQuantity, retailPricePerK]
+      properties:
+        id:
+          type: integer
+        categoryId:
+          type: integer
+        providerId:
+          type: ["integer", "null"]
+        providerServiceId:
+          type: ["string", "null"]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        minQuantity:
+          type: integer
+        maxQuantity:
+          type: integer
+        wholesalePricePerK:
+          type: ["number", "null"]
+        retailPricePerK:
+          type: number
+        featuresJson:
+          type: ["string", "null"]
+        category:
+          $ref: "#/components/schemas/Category"
+        provider:
+          $ref: "#/components/schemas/Provider"
+
+    OfferInput:
+      type: object
+      required: [categoryId, title, minQuantity, maxQuantity, retailPricePerK]
+      properties:
+        categoryId:
+          type: integer
+        providerId:
+          type: ["integer", "null"]
+        providerServiceId:
+          type: ["string", "null"]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        minQuantity:
+          type: integer
+        maxQuantity:
+          type: integer
+        wholesalePricePerK:
+          type: ["number", "null"]
+        retailPricePerK:
+          type: number
+        featuresJson:
+          type: ["string", "null"]
+
+    Order:
+      type: object
+      required: [id, offerId, buyerEmail, targetUsername, quantity, amountPaid, gatewayUsed, status, createdAt]
+      properties:
+        id:
+          type: integer
+        offerId:
+          type: integer
+        buyerEmail:
+          type: string
+        targetUsername:
+          type: string
+        quantity:
+          type: integer
+        amountPaid:
+          type: number
+        gatewayUsed:
+          type: string
+        gatewayReference:
+          type: ["string", "null"]
+        status:
+          type: string
+        providerOrderId:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        offer:
+          $ref: "#/components/schemas/Offer"
+
+    OrderList:
+      type: object
+      required: [orders, total]
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        total:
+          type: integer
+
+    OrderInput:
+      type: object
+      required: [offerId, buyerEmail, targetUsername, quantity, gatewayUsed]
+      properties:
+        offerId:
+          type: integer
+        buyerEmail:
+          type: string
+        targetUsername:
+          type: string
+        quantity:
+          type: integer
+        gatewayUsed:
+          type: string
+
+    OrderStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+        providerOrderId:
+          type: ["string", "null"]
+
+    Provider:
+      type: object
+      required: [id, name, apiUrl, isActive]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        apiUrl:
+          type: string
+        isActive:
+          type: boolean
+
+    ProviderInput:
+      type: object
+      required: [name, apiUrl, isActive]
+      properties:
+        name:
+          type: string
+        apiUrl:
+          type: string
+        apiKey:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+
+    Gateway:
+      type: object
+      required: [id, gatewayName, isEnabled]
+      properties:
+        id:
+          type: integer
+        gatewayName:
+          type: string
+        isEnabled:
+          type: boolean
+        hasPublicKey:
+          type: boolean
+        hasSecretKey:
+          type: boolean
+        hasWebhookSecret:
+          type: boolean
+
+    GatewayInput:
+      type: object
+      required: [gatewayName, isEnabled]
+      properties:
+        gatewayName:
+          type: string
+        publicKey:
+          type: ["string", "null"]
+        secretKey:
+          type: ["string", "null"]
+        webhookSecret:
+          type: ["string", "null"]
+        isEnabled:
+          type: boolean
+
+    SeoPage:
+      type: object
+      required: [id, slug, metaTitle, metaDescription, h1Title]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        metaTitle:
+          type: string
+        metaDescription:
+          type: string
+        metaKeywords:
+          type: ["string", "null"]
+        h1Title:
+          type: string
+        contentBody:
+          type: ["string", "null"]
+        countryTarget:
+          type: ["string", "null"]
+        platformId:
+          type: ["integer", "null"]
+        platform:
+          $ref: "#/components/schemas/Platform"
+
+    SeoPageInput:
+      type: object
+      required: [slug, metaTitle, metaDescription, h1Title]
+      properties:
+        slug:
+          type: string
+        metaTitle:
+          type: string
+        metaDescription:
+          type: string
+        metaKeywords:
+          type: ["string", "null"]
+        h1Title:
+          type: string
+        contentBody:
+          type: ["string", "null"]
+        countryTarget:
+          type: ["string", "null"]
+        platformId:
+          type: ["integer", "null"]
+
+    Ticket:
+      type: object
+      required: [id, buyerEmail, subject, message, status, createdAt]
+      properties:
+        id:
+          type: integer
+        orderId:
+          type: ["integer", "null"]
+        buyerEmail:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+        adminReply:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TicketInput:
+      type: object
+      required: [buyerEmail, subject, message]
+      properties:
+        orderId:
+          type: ["integer", "null"]
+        buyerEmail:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+
+    TicketReply:
+      type: object
+      properties:
+        adminReply:
+          type: ["string", "null"]
+        status:
+          type: ["string", "null"]
+
+    DashboardMetrics:
+      type: object
+      required: [totalOrders, totalRevenue, pendingOrders, completedOrders, totalProviders, openTickets, activeOffers]
+      properties:
+        totalOrders:
+          type: integer
+        totalRevenue:
+          type: number
+        pendingOrders:
+          type: integer
+        completedOrders:
+          type: integer
+        failedOrders:
+          type: integer
+        totalProviders:
+          type: integer
+        openTickets:
+          type: integer
+        activeOffers:
+          type: integer
+
+    OrderStat:
+      type: object
+      required: [status, count]
+      properties:
+        status:
+          type: string
+        count:
+          type: integer
+
+    GatewayRevenue:
+      type: object
+      required: [gateway, revenue, orderCount]
+      properties:
+        gateway:
+          type: string
+        revenue:
+          type: number
+        orderCount:
+          type: integer
+
+    FreeTrialInput:
+      type: object
+      required: [username, platform]
+      properties:
+        username:
+          type: string
+        platform:
+          type: string
+        email:
+          type: ["string", "null"]
+
+    FreeTrialResult:
+      type: object
+      required: [success, message, followersDelivered]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        followersDelivered:
+          type: integer

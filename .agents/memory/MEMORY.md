@@ -1,0 +1,1 @@
+- [GrowthPulse stack decisions](growthpulse-stack.md) — admin creds, seed script location, and key architecture choices for the SMM platform

@@ -1,0 +1,72 @@
+# SYSTEM ARCHITECTURE SPECIFICATION: HIGH-END GLOBAL SMM ENTERPRISE ENGINE
+
+You are an elite, production-grade Staff Software Engineer. Build a high-performance, ultra-premium Social Media Marketing (SMM) Platform using Python (Flask or FastAPI), Tailwind CSS, and Replit PostgreSQL. Optimize for absolute code completeness, zero placeholders, robust error handling, and high-converting premium UI/UX design.
+
+---
+
+## 🚨 IMPORTANT: API KEY HANDLING INSTRUCTIONS
+- **DO NOT ask the user to input API keys, secrets, webhooks, or provider credentials during setup, generation, or in the chat.**
+- Initialize all API interactions using empty string fallbacks or safe placeholder environment variables (`os.getenv("SECRET", "")`).
+- Provide a secure, encrypted configuration interface **EXCLUSIVELY within the Admin Panel UI** where all keys, endpoints, and credentials can be entered, updated, and managed manually by the administrator after deployment.
+
+---
+
+## 1. DATABASE ARCHITECTURE (REPLIT POSTGRESQL)
+Initialize the Replit PostgreSQL extension. Code explicit SQLAlchemy models and raw migration queries for the following schema:
+- `admin_users`: id (PK), email (Unique), password_hash (Securely hashed via bcrypt), created_at.
+- `smm_providers`: id (PK), name, api_url, api_key (stored securely/encrypted), is_active (boolean).
+- `gateway_settings`: id (PK), gateway_name (e.g., 'paddle', 'paystack', 'flutterwave', 'nowpayments'), public_key, secret_key, webhook_secret, is_enabled (boolean).
+- `social_platforms`: id (PK), slug (e.g., 'instagram'), display_name, icon_svg_path.
+- `categories`: id (PK), platform_id (FK), name, slug.
+- `offers`: id (PK), category_id (FK), provider_id (FK), provider_service_id, title, description, min_quantity, max_quantity, wholesale_price_per_k, retail_price_per_k, features_json.
+- `orders`: id (PK), offer_id (FK), buyer_email, target_username, quantity, amount_paid, gateway_used, gateway_reference (Unique), status (pending, processing, completed, failed), provider_order_id, created_at.
+- `seo_pages`: id (PK), slug (Unique), meta_title, meta_description, meta_keywords, h1_title, content_body (TEXT for 1000-word guides), country_target, platform_id (FK).
+- `support_tickets`: id (PK), order_id (FK, nullable), buyer_email, subject, message, status (open, resolved), admin_reply, created_at.
+
+---
+
+## 2. ADVANCED LAYERED FRONTEND UI (TAILWIND CSS & JAVASCRIPT)
+- **Theme:** Ultra-premium, sleek dark-mode aesthetics inspired by linear.app and vercel.com. Deep slate/black backgrounds (`#030712`), crisp borders (`border-white/10`), subtle glowing radial gradients, and fluid CSS transitions.
+- **Dynamic Username Input:** Main entry module has a gorgeous loading skeleton screen. When a user enters their social handle, use a mock/real scraping wrapper that returns their profile avatar, follower count, and a dynamic welcome greeting.
+- **Dynamic Offer Render Engine:** Render packages dynamically using high-end product cards. Each card must distinctly display pricing tiers, delivery speed badges (e.g., "⚡ Instant Start"), retention drop-out guarantees, and target regions.
+
+---
+
+## 3. PROGRAMMATIC HYPER-OPTIMIZED GLOBAL SEO GENERATOR
+- Implement dynamic routing for paths `/services/<platform_slug>/<country_target>` and `/guide/<slug>`.
+- Inject data dynamically into standard header spaces: `<title>`, `<meta name="description">`, `<meta name="keywords">`. Ingest structured JSON-LD TechArticle schema blocks automatically for rich snippets.
+- Inject contextual anchor keywords into the copy, mapping hyperlinks out to global authority sources like `https://google.com` and `https://github.com`.
+- Structure the database so it serves up long-tail tutorials, strategic growth metrics, and nation-specific user search target queries (e.g., "Growing an active business channel in the UK vs Nigeria").
+
+---
+
+## 4. AGGREGATED GLOBAL PAYMENT ROUTER (NO-STRIPE MATRIX)
+Build a unified, modular multi-gateway callback router (`/api/payments/webhook/<gateway>`). It must natively handle, verify signatures, and listen for successful payment webhooks for:
+1. **Paddle / Dodo Payments:** Acting as the Tier-1 international Merchant of Record for global Cards, Apple Pay, and Google Pay.
+2. **Paystack & Flutterwave:** For localized EMER markets handling Bank API rails, Card streams, and Mobile Money (M-Pesa, Momo, Orange, MTN).
+3. **NOWPayments / Triple-A:** For instant web3 checkouts utilizing stablecoins (USDT/USDC over TRON/Polygon networks) to eliminate fraud.
+
+*Fulfillment Automation:* Upon receiving any valid payment success hook, the backend must dynamically fetch the required credentials from the `gateway_settings` and `smm_providers` tables, then instantly execute a background HTTP POST task triggering the active external Wholesale SMM API Provider endpoint to ship followers automatically.
+
+---
+
+## 5. HARDENED ENTERPRISE ADMIN CONTROL HUB (WITH MANUAL KEY SETTINGS)
+Enforce strict session validation for a password-protected `/admin` route. If unauthenticated, route instantly to `/admin/login`. Build a complete sidebar management dashboard with full CRUD capabilities:
+- **Credentials & API Keys Portal (NEW):** A dedicated, secure settings page containing form fields where the administrator can manually input, save, and update API keys, webhook secrets, and URLs for Paddle, Paystack, Flutterwave, NOWPayments, and wholesale SMM providers. These inputs must mask sensitive data (e.g., `<input type="password">`).
+- **Metrics Panel:** Track gross sales volume, net profit margins, active order charts, and error rates.
+- **Orders Desk:** Searchable database table showing customer emails, buyer handles, logs, and gateway tools.
+- **API Provider Router:** Input interface to dynamically update wholesale provider service mappings.
+- **Platform & Category CMS:** Instantly add or delete social spaces and organize subcategories.
+- **Offer Matrix Configurator:** Instantly map provider IDs to your front-end cards and adjust retail markup metrics.
+- **SEO Engine Workspace:** A textarea editing system to write, update, and manage the 2,000 dynamic long-tail content records.
+- **Support Central:** A message room where you review buyer complaints, update statuses, and inject responses directly back to the database.
+
+---
+
+## 6. PROXIED TRIAL ABUSE PROTECTION SYSTEM
+Deploy a distinct `/free-trial` endpoint that immediately delivers exactly 10 followers. To fully prevent heavy botting and financial drain, log and check client IPv4/IPv6 headers, session hashes, and social usernames in the database. Restrict access strictly to 1 activation per individual entity.
+
+---
+
+### EXECUTION COMMAND:
+Generate all required architectural configuration files (`main.py`, `models.py`, `config.py`, template directories, and payment routers) immediately based on these explicit parameters. Write clean, modular, scalable code, and do not use placeholders or empty functions. Let's begin coding.
