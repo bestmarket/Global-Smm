@@ -823,6 +823,99 @@ export const ReplyToTicketResponse = zod.object({
 
 
 /**
+ * @summary List approved reviews (public, paginated)
+ */
+export const ListReviewsQueryParams = zod.object({
+  "page": zod.coerce.number().optional(),
+  "limit": zod.coerce.number().optional(),
+  "platform": zod.coerce.string().optional()
+})
+
+export const ListReviewsResponse = zod.object({
+  "reviews": zod.array(zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "handle": zod.string(),
+  "platform": zod.string(),
+  "rating": zod.number(),
+  "body": zod.string(),
+  "avatarInitials": zod.string().nullish(),
+  "verified": zod.boolean(),
+  "approved": zod.boolean(),
+  "createdAt": zod.string()
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "limit": zod.number(),
+  "pages": zod.number()
+})
+
+
+/**
+ * @summary Submit a review (pending approval)
+ */
+export const CreateReviewBody = zod.object({
+  "name": zod.string(),
+  "handle": zod.string(),
+  "platform": zod.string(),
+  "rating": zod.number().optional(),
+  "body": zod.string()
+})
+
+
+/**
+ * @summary List all reviews (admin)
+ */
+export const ListReviewsAdminResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "handle": zod.string(),
+  "platform": zod.string(),
+  "rating": zod.number(),
+  "body": zod.string(),
+  "avatarInitials": zod.string().nullish(),
+  "verified": zod.boolean(),
+  "approved": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListReviewsAdminResponse = zod.array(ListReviewsAdminResponseItem)
+
+
+/**
+ * @summary Approve or reject a review (admin)
+ */
+export const UpdateReviewParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateReviewBody = zod.object({
+  "approved": zod.boolean().optional(),
+  "verified": zod.boolean().optional()
+})
+
+export const UpdateReviewResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "handle": zod.string(),
+  "platform": zod.string(),
+  "rating": zod.number(),
+  "body": zod.string(),
+  "avatarInitials": zod.string().nullish(),
+  "verified": zod.boolean(),
+  "approved": zod.boolean(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a review (admin)
+ */
+export const DeleteReviewParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
  * @summary Get admin dashboard metrics
  */
 export const GetDashboardMetricsResponse = zod.object({

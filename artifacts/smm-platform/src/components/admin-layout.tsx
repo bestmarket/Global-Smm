@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { getGetAdminMeQueryKey } from "@workspace/api-client-react";
 import {
   LayoutDashboard, ShoppingCart, Package, Globe, Tag, Server,
-  CreditCard, Search, MessageSquare, LogOut, Zap, Menu, X
+  CreditCard, Search, MessageSquare, LogOut, Zap, Menu, X, Star
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ const NAV_ITEMS = [
   { href: "/admin/gateways", label: "Gateways", icon: CreditCard },
   { href: "/admin/seo", label: "SEO Pages", icon: Search },
   { href: "/admin/tickets", label: "Support", icon: MessageSquare },
+  { href: "/admin/reviews", label: "Reviews", icon: Star },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

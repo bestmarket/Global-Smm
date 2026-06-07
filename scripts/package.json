@@ -8,6 +8,7 @@
     "seed": "tsx ./src/seed.ts",
     "seed-seo": "tsx ./src/seed-seo.ts",
     "seed-offers": "tsx ./src/seed-offers.ts",
+    "seed-reviews": "tsx ./src/seed-reviews.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

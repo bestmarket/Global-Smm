@@ -12,6 +12,7 @@ import ticketsRouter from "./tickets";
 import dashboardRouter from "./dashboard";
 import freeTrialRouter from "./free-trial";
 import socialRouter from "./social";
+import reviewsRouter from "./reviews";
 
 const router: IRouter = Router();
 
@@ -28,5 +29,6 @@ router.use(ticketsRouter);
 router.use(dashboardRouter);
 router.use(freeTrialRouter);
 router.use(socialRouter);
+router.use(reviewsRouter);
 
 export default router;

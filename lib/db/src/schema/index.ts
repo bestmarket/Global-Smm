@@ -8,3 +8,4 @@ export * from "./gateways";
 export * from "./seo-pages";
 export * from "./tickets";
 export * from "./free-trials";
+export * from "./reviews";

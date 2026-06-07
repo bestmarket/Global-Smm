@@ -259,6 +259,41 @@ export interface FreeTrialResult {
   followersDelivered: number;
 }
 
+export interface Review {
+  id: number;
+  name: string;
+  handle: string;
+  platform: string;
+  rating: number;
+  body: string;
+  /** @nullable */
+  avatarInitials?: string | null;
+  verified: boolean;
+  approved: boolean;
+  createdAt: string;
+}
+
+export interface ReviewInput {
+  name: string;
+  handle: string;
+  platform: string;
+  rating?: number;
+  body: string;
+}
+
+export interface ReviewPatch {
+  approved?: boolean;
+  verified?: boolean;
+}
+
+export interface ReviewPage {
+  reviews: Review[];
+  total: number;
+  page: number;
+  limit: number;
+  pages: number;
+}
+
 export interface SocialProfile {
   platform: string;
   username: string;
@@ -301,6 +336,12 @@ country?: string;
 
 export type ListTicketsParams = {
 status?: string;
+};
+
+export type ListReviewsParams = {
+page?: number;
+limit?: number;
+platform?: string;
 };
 
 export type GetSocialProfileParams = {

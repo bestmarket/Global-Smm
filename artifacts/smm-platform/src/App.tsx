@@ -21,6 +21,8 @@ import AdminProviders from "@/pages/admin/providers";
 import AdminGateways from "@/pages/admin/gateways";
 import AdminSeo from "@/pages/admin/seo";
 import AdminTickets from "@/pages/admin/tickets";
+import AdminReviews from "@/pages/admin/reviews";
+import ReviewsPage from "@/pages/reviews";
 import AdminGuard from "@/components/admin-guard";
 import AdminLayout from "@/components/admin-layout";
 
@@ -48,6 +50,7 @@ function Router() {
       <Route path="/free-trial" component={FreeTrialPage} />
       <Route path="/support" component={SupportPage} />
       <Route path="/guide/:slug" component={GuidePage} />
+      <Route path="/reviews" component={ReviewsPage} />
       <Route path="/admin/login" component={AdminLoginPage} />
       <Route path="/admin">
         {() => <AdminRoute><AdminDashboard /></AdminRoute>}
@@ -78,6 +81,9 @@ function Router() {
       </Route>
       <Route path="/admin/tickets">
         {() => <AdminRoute><AdminTickets /></AdminRoute>}
+      </Route>
+      <Route path="/admin/reviews">
+        {() => <AdminRoute><AdminReviews /></AdminRoute>}
       </Route>
       <Route component={NotFound} />
     </Switch>

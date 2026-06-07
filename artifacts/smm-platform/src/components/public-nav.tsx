@@ -63,6 +63,9 @@ export default function PublicNav() {
           <Link href="/track" className="px-3 py-2 text-sm text-gray-600 hover:text-gray-900 transition-colors rounded-lg hover:bg-gray-50 font-medium">
             Track Order
           </Link>
+          <Link href="/reviews" className="px-3 py-2 text-sm text-gray-600 hover:text-gray-900 transition-colors rounded-lg hover:bg-gray-50 font-medium">
+            Reviews
+          </Link>
           <Link href="/support" className="px-3 py-2 text-sm text-gray-600 hover:text-gray-900 transition-colors rounded-lg hover:bg-gray-50 font-medium">
             Support
           </Link>
