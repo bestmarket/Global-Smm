@@ -3,7 +3,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { MessageSquare, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -38,25 +37,25 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50">
       <PublicNav />
       <div className="max-w-lg mx-auto px-4 sm:px-6 py-16">
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-            <MessageSquare className="w-6 h-6 text-primary" />
+          <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mx-auto mb-4">
+            <MessageSquare className="w-7 h-7 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold mb-2">Contact Support</h1>
-          <p className="text-sm text-muted-foreground">Our team responds within 24 hours.</p>
+          <h1 className="text-2xl font-extrabold text-gray-900 mb-2">Contact Support</h1>
+          <p className="text-sm text-gray-500">Our team responds within 24 hours. For urgent orders, include your order ID.</p>
         </div>
 
         {submitted ? (
-          <div className="p-8 rounded-xl border border-green-500/20 bg-green-500/5 text-center">
-            <CheckCircle2 className="w-12 h-12 text-green-400 mx-auto mb-3" />
-            <h2 className="font-semibold mb-2">Ticket Submitted</h2>
-            <p className="text-sm text-muted-foreground">We have received your message and will respond to your email shortly.</p>
+          <div className="p-8 rounded-2xl border border-emerald-200 bg-emerald-50 text-center shadow-sm">
+            <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
+            <h2 className="font-bold text-gray-900 mb-2">Ticket Submitted!</h2>
+            <p className="text-sm text-gray-500">We have received your message and will respond to your email within 24 hours.</p>
           </div>
         ) : (
-          <div className="p-6 rounded-xl border border-white/5 bg-card">
+          <div className="p-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                 <FormField
@@ -64,9 +63,10 @@ export default function SupportPage() {
                   name="buyerEmail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs text-muted-foreground uppercase tracking-wide">Email Address</FormLabel>
+                      <FormLabel className="text-xs font-bold text-gray-500 uppercase tracking-widest">Email Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="you@example.com" type="email" {...field} data-testid="input-email" />
+                        <Input placeholder="you@example.com" type="email"
+                          className="rounded-xl border-gray-200 bg-gray-50 focus:bg-white" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -77,9 +77,12 @@ export default function SupportPage() {
                   name="orderId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs text-muted-foreground uppercase tracking-wide">Order ID <span className="text-muted-foreground font-normal">(optional)</span></FormLabel>
+                      <FormLabel className="text-xs font-bold text-gray-500 uppercase tracking-widest">
+                        Order ID <span className="text-gray-400 font-normal normal-case">(optional)</span>
+                      </FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. 1042" type="number" {...field} data-testid="input-order-id" />
+                        <Input placeholder="e.g. 1042" type="number"
+                          className="rounded-xl border-gray-200 bg-gray-50 focus:bg-white" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -90,9 +93,10 @@ export default function SupportPage() {
                   name="subject"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs text-muted-foreground uppercase tracking-wide">Subject</FormLabel>
+                      <FormLabel className="text-xs font-bold text-gray-500 uppercase tracking-widest">Subject</FormLabel>
                       <FormControl>
-                        <Input placeholder="What is your issue?" {...field} data-testid="input-subject" />
+                        <Input placeholder="What is your issue?"
+                          className="rounded-xl border-gray-200 bg-gray-50 focus:bg-white" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -103,22 +107,25 @@ export default function SupportPage() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs text-muted-foreground uppercase tracking-wide">Message</FormLabel>
+                      <FormLabel className="text-xs font-bold text-gray-500 uppercase tracking-widest">Message</FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Describe your issue in detail..."
-                          className="min-h-[120px] resize-none"
+                          className="min-h-[120px] resize-none rounded-xl border-gray-200 bg-gray-50 focus:bg-white"
                           {...field}
-                          data-testid="textarea-message"
                         />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full" disabled={createTicket.isPending} data-testid="button-submit">
+                <button
+                  type="submit"
+                  disabled={createTicket.isPending}
+                  className="w-full py-3.5 text-sm font-bold text-white bg-primary rounded-full hover:bg-primary/90 transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                >
                   {createTicket.isPending ? "Submitting..." : "Submit Ticket"}
-                </Button>
+                </button>
               </form>
             </Form>
           </div>
