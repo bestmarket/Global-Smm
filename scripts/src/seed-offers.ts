@@ -19,6 +19,8 @@ async function main() {
     { platformSlug: "instagram", name: "Story Views", slug: "instagram-story-views" },
     { platformSlug: "instagram", name: "Reels Views", slug: "instagram-reels-views" },
     { platformSlug: "instagram", name: "Saves", slug: "instagram-saves" },
+    { platformSlug: "instagram", name: "Live Views", slug: "instagram-live-views" },
+    { platformSlug: "instagram", name: "Mentions & Tags", slug: "instagram-mentions" },
     // YouTube
     { platformSlug: "youtube", name: "Subscribers", slug: "youtube-subscribers" },
     { platformSlug: "youtube", name: "Views", slug: "youtube-views" },
@@ -26,22 +28,30 @@ async function main() {
     { platformSlug: "youtube", name: "Watch Hours", slug: "youtube-watch-hours" },
     { platformSlug: "youtube", name: "Comments", slug: "youtube-comments" },
     { platformSlug: "youtube", name: "Shorts Views", slug: "youtube-shorts-views" },
+    { platformSlug: "youtube", name: "Live Stream Viewers", slug: "youtube-live-viewers" },
+    { platformSlug: "youtube", name: "Community Post Likes", slug: "youtube-community-likes" },
     // TikTok
     { platformSlug: "tiktok", name: "Followers", slug: "tiktok-followers" },
     { platformSlug: "tiktok", name: "Views", slug: "tiktok-views" },
     { platformSlug: "tiktok", name: "Likes", slug: "tiktok-likes" },
     { platformSlug: "tiktok", name: "Comments", slug: "tiktok-comments" },
     { platformSlug: "tiktok", name: "Shares", slug: "tiktok-shares" },
+    { platformSlug: "tiktok", name: "Saves", slug: "tiktok-saves" },
+    { platformSlug: "tiktok", name: "Live Views", slug: "tiktok-live-views" },
     // Twitter / X
     { platformSlug: "twitter", name: "Followers", slug: "twitter-followers" },
     { platformSlug: "twitter", name: "Likes", slug: "twitter-likes" },
     { platformSlug: "twitter", name: "Retweets", slug: "twitter-retweets" },
     { platformSlug: "twitter", name: "Impressions", slug: "twitter-impressions" },
+    { platformSlug: "twitter", name: "Bookmarks", slug: "twitter-bookmarks" },
+    { platformSlug: "twitter", name: "Spaces Listeners", slug: "twitter-spaces-listeners" },
     // Facebook
     { platformSlug: "facebook", name: "Page Followers", slug: "facebook-followers" },
     { platformSlug: "facebook", name: "Post Likes", slug: "facebook-likes" },
     { platformSlug: "facebook", name: "Video Views", slug: "facebook-video-views" },
     { platformSlug: "facebook", name: "Page Reviews", slug: "facebook-reviews" },
+    { platformSlug: "facebook", name: "Group Members", slug: "facebook-group-members" },
+    { platformSlug: "facebook", name: "Story Views", slug: "facebook-story-views" },
   ];
 
   const categoryMap: Record<string, number> = {};
@@ -178,6 +188,23 @@ async function main() {
       features: ["Your custom text", "Real-looking accounts", "Spaced delivery", "Best for campaigns"],
     },
 
+    // ── Instagram Live Views ──
+    {
+      catSlug: "instagram-live-views",
+      title: "Instagram Live Viewers — Real-Time Boost",
+      description: "Boost your live stream's viewer count in real time to attract organic viewers and social proof.",
+      minQty: 50, maxQty: 5000, wholesalePerK: 8.00, retailPerK: 19.99,
+      features: ["Joins within 1–2 minutes of going live", "Boosts live discovery ranking", "Stable viewer count", "Safe delivery method"],
+    },
+    // ── Instagram Mentions & Tags ──
+    {
+      catSlug: "instagram-mentions",
+      title: "Instagram Mentions & Tags Package",
+      description: "Get your brand or profile mentioned and tagged by other accounts to expand organic discovery.",
+      minQty: 10, maxQty: 500, wholesalePerK: 10.00, retailPerK: 24.99,
+      features: ["Real account mentions", "Expands discoverability", "Great for brand awareness", "Natural pacing delivery"],
+    },
+
     // ── YouTube Subscribers ──
     {
       catSlug: "youtube-subscribers",
@@ -240,6 +267,23 @@ async function main() {
       features: ["Up to 5M views", "Counts toward Shorts milestones", "Instant delivery", "Best for trending content"],
     },
 
+    // ── YouTube Live Stream Viewers ──
+    {
+      catSlug: "youtube-live-viewers",
+      title: "YouTube Live Stream Viewers",
+      description: "Boost concurrent viewers on your live stream to improve visibility and attract organic audience.",
+      minQty: 20, maxQty: 2000, wholesalePerK: 15.00, retailPerK: 34.99,
+      features: ["Joins within minutes of going live", "Stable concurrent viewer count", "Boosts live search ranking", "Custom duration available"],
+    },
+    // ── YouTube Community Post Likes ──
+    {
+      catSlug: "youtube-community-likes",
+      title: "YouTube Community Post Likes",
+      description: "Boost engagement on your YouTube Community tab posts, polls, and images.",
+      minQty: 50, maxQty: 20000, wholesalePerK: 1.20, retailPerK: 2.99,
+      features: ["Works on polls, images & text posts", "Fast delivery", "Boosts channel engagement rate"],
+    },
+
     // ── TikTok Followers ──
     {
       catSlug: "tiktok-followers",
@@ -287,6 +331,23 @@ async function main() {
       features: ["Highest virality signal", "Algorithm multiplier effect", "Natural pacing delivery", "Best for trending videos"],
     },
 
+    // ── TikTok Saves ──
+    {
+      catSlug: "tiktok-saves",
+      title: "TikTok Video Saves",
+      description: "Saves signal high-value content to TikTok's algorithm, boosting long-term video distribution.",
+      minQty: 50, maxQty: 50000, wholesalePerK: 0.80, retailPerK: 1.99,
+      features: ["Strong algorithm signal", "Boosts long-term reach", "Safe delivery method", "Any public video"],
+    },
+    // ── TikTok Live Views ──
+    {
+      catSlug: "tiktok-live-views",
+      title: "TikTok Live Viewers",
+      description: "Boost your TikTok LIVE viewer count to climb the live discovery feed and attract real viewers.",
+      minQty: 50, maxQty: 10000, wholesalePerK: 6.00, retailPerK: 14.99,
+      features: ["Joins within 1–2 minutes", "Boosts live discovery ranking", "Stable concurrent count", "Flexible duration"],
+    },
+
     // ── Twitter Followers ──
     {
       catSlug: "twitter-followers",
@@ -327,6 +388,23 @@ async function main() {
       features: ["Up to 1M per tweet", "Instant delivery", "Counts in Twitter Analytics", "Bulk pricing available"],
     },
 
+    // ── Twitter Bookmarks ──
+    {
+      catSlug: "twitter-bookmarks",
+      title: "Twitter/X Post Bookmarks",
+      description: "Bookmarks are a private engagement signal that boosts tweet ranking in the algorithm.",
+      minQty: 20, maxQty: 20000, wholesalePerK: 1.00, retailPerK: 2.49,
+      features: ["Strong hidden algorithm signal", "Works on any tweet", "Safe and undetectable", "Fast delivery"],
+    },
+    // ── Twitter Spaces Listeners ──
+    {
+      catSlug: "twitter-spaces-listeners",
+      title: "Twitter/X Spaces Listeners",
+      description: "Boost the listener count on your live Twitter Spaces to attract organic attendees.",
+      minQty: 20, maxQty: 2000, wholesalePerK: 10.00, retailPerK: 24.99,
+      features: ["Joins within minutes of going live", "Boosts Spaces discovery", "Stable listener count"],
+    },
+
     // ── Facebook Followers ──
     {
       catSlug: "facebook-followers",
@@ -365,6 +443,22 @@ async function main() {
       description: "Boost your Facebook business page rating with real-looking 5-star reviews.",
       minQty: 5, maxQty: 100, wholesalePerK: 50.00, retailPerK: 99.99,
       features: ["5-star ratings only", "Detailed review text available", "Boosts local SEO", "Business pages only", "Natural delivery pacing"],
+    },
+    // ── Facebook Group Members ──
+    {
+      catSlug: "facebook-group-members",
+      title: "Facebook Group Members",
+      description: "Grow your Facebook Group membership to build community and improve group activity signals.",
+      minQty: 100, maxQty: 20000, wholesalePerK: 2.50, retailPerK: 5.99,
+      features: ["Public & closed groups supported", "Gradual delivery", "Improves group engagement metrics"],
+    },
+    // ── Facebook Story Views ──
+    {
+      catSlug: "facebook-story-views",
+      title: "Facebook Story Views",
+      description: "Boost the view count on your Facebook Stories for increased visibility and social proof.",
+      minQty: 100, maxQty: 20000, wholesalePerK: 0.15, retailPerK: 0.39,
+      features: ["Instant delivery", "Works on active stories", "No password required"],
     },
   ];
 
