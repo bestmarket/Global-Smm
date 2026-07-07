@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useListProviders, getListProvidersQueryKey, useCreateProvider, useUpdateProvider, useDeleteProvider } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Plus, Pencil, Trash2, Circle } from "lucide-react";
+import { Plus, Pencil, Trash2, Circle, Zap, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -20,9 +20,12 @@ const schema = z.object({
 });
 type FormData = z.infer<typeof schema>;
 
+type TestResult = { ok: boolean; latencyMs: number; message: string; balance?: string | null; currency?: string | null };
+
 export default function AdminProviders() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [testResults, setTestResults] = useState<Record<number, TestResult | "loading">>({});
   const qc = useQueryClient();
   const { toast } = useToast();
 
@@ -45,55 +48,104 @@ export default function AdminProviders() {
     else { create.mutate({ data: payload }); }
   }
 
+  async function testConnection(id: number) {
+    setTestResults(prev => ({ ...prev, [id]: "loading" }));
+    try {
+      const res = await fetch(`/api/providers/${id}/test`, { method: "POST", credentials: "include" });
+      const data: TestResult = await res.json();
+      setTestResults(prev => ({ ...prev, [id]: data }));
+    } catch (err) {
+      setTestResults(prev => ({ ...prev, [id]: { ok: false, latencyMs: 0, message: "Request failed" } }));
+    }
+  }
+
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-semibold">SMM Providers</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">{providers?.length ?? 0} providers configured</p>
+          <h1 className="text-lg font-semibold">API Providers</h1>
+          <p className="text-xs text-muted-foreground mt-0.5">{providers?.length ?? 0} SMM API providers configured</p>
         </div>
-        <Button size="sm" className="gap-1.5 text-xs" onClick={openCreate} data-testid="button-create-provider">
+        <Button size="sm" className="gap-1.5 text-xs" onClick={openCreate}>
           <Plus className="w-3.5 h-3.5" /> Add Provider
         </Button>
       </div>
 
-      <div className="rounded-xl border border-white/5 overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-card/50">
-            <tr className="text-xs text-muted-foreground border-b border-white/5">
-              <th className="text-left px-4 py-3 font-medium">Name</th>
-              <th className="text-left px-4 py-3 font-medium">API URL</th>
-              <th className="text-left px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3" />
-            </tr>
-          </thead>
-          <tbody className="bg-card divide-y divide-white/5">
-            {isLoading ? (
-              [...Array(3)].map((_, i) => <tr key={i}>{[...Array(4)].map((_, j) => <td key={j} className="px-4 py-3"><div className="h-4 bg-muted/50 rounded animate-pulse" /></td>)}</tr>)
-            ) : (providers ?? []).length === 0 ? (
-              <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-muted-foreground">No providers configured</td></tr>
-            ) : (
-              (providers ?? []).map(p => (
-                <tr key={p.id} className="hover:bg-white/2" data-testid={`row-provider-${p.id}`}>
-                  <td className="px-4 py-3 font-medium text-sm">{p.name}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground truncate max-w-[200px]">{p.apiUrl}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-1.5">
-                      <Circle className={`w-2 h-2 fill-current ${p.isActive ? "text-green-400" : "text-muted-foreground"}`} />
-                      <span className="text-xs text-muted-foreground">{p.isActive ? "Active" : "Inactive"}</span>
+      {/* Provider cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {isLoading ? (
+          [...Array(2)].map((_, i) => <div key={i} className="h-32 rounded-xl bg-card border border-white/5 animate-pulse" />)
+        ) : (providers ?? []).length === 0 ? (
+          <div className="col-span-2 rounded-xl border border-white/5 bg-card p-10 text-center">
+            <Zap className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
+            <p className="text-sm text-muted-foreground">No providers configured</p>
+          </div>
+        ) : (
+          (providers ?? []).map(p => {
+            const result = testResults[p.id];
+            return (
+              <div key={p.id} className="rounded-xl border border-white/5 bg-card p-4 space-y-3">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                      <Zap className="w-4 h-4 text-primary" />
                     </div>
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-1 justify-end">
-                      <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => openEdit(p)} data-testid={`button-edit-provider-${p.id}`}><Pencil className="w-3 h-3" /></Button>
-                      <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive hover:text-destructive" onClick={() => del.mutate({ id: p.id })} data-testid={`button-delete-provider-${p.id}`}><Trash2 className="w-3 h-3" /></Button>
+                    <div>
+                      <p className="text-sm font-semibold">{p.name}</p>
+                      <p className="font-mono text-xs text-muted-foreground truncate max-w-[200px]">{p.apiUrl}</p>
                     </div>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Circle className={`w-2 h-2 fill-current ${p.isActive ? "text-green-400" : "text-muted-foreground"}`} />
+                    <span className="text-xs text-muted-foreground">{p.isActive ? "Active" : "Inactive"}</span>
+                  </div>
+                </div>
+
+                {/* Test result */}
+                {result && result !== "loading" && (
+                  <div className={`rounded-lg px-3 py-2 text-xs flex items-center gap-2 ${result.ok ? "bg-green-500/10 border border-green-500/20 text-green-400" : "bg-red-500/10 border border-red-500/20 text-red-400"}`}>
+                    {result.ok
+                      ? <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      : <XCircle className="w-3.5 h-3.5 shrink-0" />
+                    }
+                    <span className="flex-1">{result.message}</span>
+                    <span className="text-muted-foreground font-mono">{result.latencyMs}ms</span>
+                  </div>
+                )}
+
+                <div className="flex items-center gap-2 pt-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5 text-xs h-7"
+                    disabled={result === "loading"}
+                    onClick={() => testConnection(p.id)}
+                  >
+                    {result === "loading"
+                      ? <Loader2 className="w-3 h-3 animate-spin" />
+                      : <Zap className="w-3 h-3 text-primary" />
+                    }
+                    Test Connection
+                  </Button>
+                  <Button variant="ghost" size="sm" className="h-7 w-7 p-0 ml-auto" onClick={() => openEdit(p)}>
+                    <Pencil className="w-3 h-3" />
+                  </Button>
+                  <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive hover:text-destructive" onClick={() => del.mutate({ id: p.id })}>
+                    <Trash2 className="w-3 h-3" />
+                  </Button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Info card */}
+      <div className="rounded-xl border border-white/5 bg-card/50 p-4">
+        <p className="text-xs font-medium mb-2">How provider API keys work</p>
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          Each offer can be linked to a provider + service ID in the <strong className="text-foreground">Offers</strong> section. When an order is placed, the cron runner calls the provider API to submit the order automatically using the standard SMM panel format (<code className="font-mono text-primary">action=add&service=ID&link=URL&quantity=N</code>).
+        </p>
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -102,17 +154,17 @@ export default function AdminProviders() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField control={form.control} name="name" render={({ field }) => (
-                <FormItem><FormLabel className="text-xs">Provider Name</FormLabel><FormControl><Input {...field} placeholder="SMMKings API" data-testid="input-name" /></FormControl><FormMessage /></FormItem>
+                <FormItem><FormLabel className="text-xs">Provider Name</FormLabel><FormControl><Input {...field} placeholder="SMMKings, PanelKings, etc." /></FormControl><FormMessage /></FormItem>
               )} />
               <FormField control={form.control} name="apiUrl" render={({ field }) => (
                 <FormItem><FormLabel className="text-xs">API URL</FormLabel><FormControl><Input {...field} placeholder="https://smmkings.com/api/v2" /></FormControl><FormMessage /></FormItem>
               )} />
               <FormField control={form.control} name="apiKey" render={({ field }) => (
-                <FormItem><FormLabel className="text-xs">API Key {editing ? "(leave blank to keep)" : ""}</FormLabel><FormControl><Input type="password" {...field} placeholder="••••••••" data-testid="input-api-key" /></FormControl><FormMessage /></FormItem>
+                <FormItem><FormLabel className="text-xs">API Key {editing ? "(leave blank to keep existing)" : ""}</FormLabel><FormControl><Input type="password" {...field} placeholder="••••••••" /></FormControl><FormMessage /></FormItem>
               )} />
               <FormField control={form.control} name="isActive" render={({ field }) => (
                 <FormItem className="flex items-center gap-3">
-                  <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} data-testid="switch-active" /></FormControl>
+                  <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                   <FormLabel className="text-xs !mt-0">Active</FormLabel>
                 </FormItem>
               )} />

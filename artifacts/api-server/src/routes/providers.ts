@@ -43,4 +43,45 @@ router.delete("/providers/:id", requireAdmin, async (req, res): Promise<void> =>
   res.sendStatus(204);
 });
 
+router.post("/providers/:id/test", requireAdmin, async (req, res): Promise<void> => {
+  const raw = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const id = parseInt(raw, 10);
+  const [provider] = await db.select().from(providersTable).where(eq(providersTable.id, id));
+  if (!provider) { res.status(404).json({ error: "Not found" }); return; }
+  if (!provider.apiKey) {
+    res.json({ ok: false, message: "No API key configured for this provider", latencyMs: 0 });
+    return;
+  }
+  const start = Date.now();
+  try {
+    const url = new URL(provider.apiUrl);
+    url.searchParams.set("key", provider.apiKey);
+    url.searchParams.set("action", "balance");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const response = await fetch(url.toString(), {
+      method: "POST",
+      signal: controller.signal,
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    }).finally(() => clearTimeout(timeout));
+    const latencyMs = Date.now() - start;
+    let body: any = null;
+    try { body = await response.json(); } catch { body = null; }
+    const ok = response.ok && body !== null && !body.error;
+    res.json({
+      ok,
+      status: response.status,
+      latencyMs,
+      balance: body?.balance ?? null,
+      currency: body?.currency ?? null,
+      message: ok
+        ? `Connected — balance: ${body?.balance ?? "N/A"} ${body?.currency ?? ""}`.trim()
+        : `HTTP ${response.status} — ${body?.error ?? "Unexpected response"}`,
+    });
+  } catch (err: any) {
+    const latencyMs = Date.now() - start;
+    res.json({ ok: false, latencyMs, message: err?.name === "AbortError" ? "Timeout after 8s" : String(err?.message ?? err) });
+  }
+});
+
 export default router;
