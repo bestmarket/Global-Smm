@@ -22,6 +22,13 @@ async function seed() {
     { slug: "tiktok", displayName: "TikTok", iconSvgPath: null },
     { slug: "twitter", displayName: "X / Twitter", iconSvgPath: null },
     { slug: "facebook", displayName: "Facebook", iconSvgPath: null },
+    { slug: "linkedin", displayName: "LinkedIn", iconSvgPath: null },
+    { slug: "pinterest", displayName: "Pinterest", iconSvgPath: null },
+    { slug: "snapchat", displayName: "Snapchat", iconSvgPath: null },
+    { slug: "twitch", displayName: "Twitch", iconSvgPath: null },
+    { slug: "telegram", displayName: "Telegram", iconSvgPath: null },
+    { slug: "threads", displayName: "Threads", iconSvgPath: null },
+    { slug: "spotify", displayName: "Spotify", iconSvgPath: null },
   ];
 
   for (const platform of platformData) {

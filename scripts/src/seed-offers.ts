@@ -52,6 +52,48 @@ async function main() {
     { platformSlug: "facebook", name: "Page Reviews", slug: "facebook-reviews" },
     { platformSlug: "facebook", name: "Group Members", slug: "facebook-group-members" },
     { platformSlug: "facebook", name: "Story Views", slug: "facebook-story-views" },
+
+    // LinkedIn
+    { platformSlug: "linkedin", name: "Followers", slug: "linkedin-followers" },
+    { platformSlug: "linkedin", name: "Connections", slug: "linkedin-connections" },
+    { platformSlug: "linkedin", name: "Post Likes", slug: "linkedin-post-likes" },
+    { platformSlug: "linkedin", name: "Post Views", slug: "linkedin-post-views" },
+    { platformSlug: "linkedin", name: "Comments", slug: "linkedin-comments" },
+
+    // Pinterest
+    { platformSlug: "pinterest", name: "Followers", slug: "pinterest-followers" },
+    { platformSlug: "pinterest", name: "Board Followers", slug: "pinterest-board-followers" },
+    { platformSlug: "pinterest", name: "Repins / Saves", slug: "pinterest-repins" },
+    { platformSlug: "pinterest", name: "Monthly Views", slug: "pinterest-monthly-views" },
+
+    // Snapchat
+    { platformSlug: "snapchat", name: "Followers", slug: "snapchat-followers" },
+    { platformSlug: "snapchat", name: "Story Views", slug: "snapchat-story-views" },
+    { platformSlug: "snapchat", name: "Spotlight Views", slug: "snapchat-spotlight-views" },
+
+    // Twitch
+    { platformSlug: "twitch", name: "Followers", slug: "twitch-followers" },
+    { platformSlug: "twitch", name: "Live Viewers", slug: "twitch-live-viewers" },
+    { platformSlug: "twitch", name: "Channel Views", slug: "twitch-channel-views" },
+    { platformSlug: "twitch", name: "Clip Views", slug: "twitch-clip-views" },
+
+    // Telegram
+    { platformSlug: "telegram", name: "Channel Members", slug: "telegram-channel-members" },
+    { platformSlug: "telegram", name: "Post Views", slug: "telegram-post-views" },
+    { platformSlug: "telegram", name: "Group Members", slug: "telegram-group-members" },
+    { platformSlug: "telegram", name: "Reactions", slug: "telegram-reactions" },
+
+    // Threads
+    { platformSlug: "threads", name: "Followers", slug: "threads-followers" },
+    { platformSlug: "threads", name: "Likes", slug: "threads-likes" },
+    { platformSlug: "threads", name: "Views", slug: "threads-views" },
+    { platformSlug: "threads", name: "Reposts", slug: "threads-reposts" },
+
+    // Spotify
+    { platformSlug: "spotify", name: "Streams / Plays", slug: "spotify-streams" },
+    { platformSlug: "spotify", name: "Monthly Listeners", slug: "spotify-monthly-listeners" },
+    { platformSlug: "spotify", name: "Followers", slug: "spotify-followers" },
+    { platformSlug: "spotify", name: "Playlist Saves", slug: "spotify-playlist-saves" },
   ];
 
   const categoryMap: Record<string, number> = {};
@@ -459,6 +501,335 @@ async function main() {
       description: "Boost the view count on your Facebook Stories for increased visibility and social proof.",
       minQty: 100, maxQty: 20000, wholesalePerK: 0.15, retailPerK: 0.39,
       features: ["Instant delivery", "Works on active stories", "No password required"],
+    },
+
+    // ── LinkedIn Followers ──
+    {
+      catSlug: "linkedin-followers",
+      title: "LinkedIn Page Followers — Professional",
+      description: "Grow your LinkedIn company page with real-looking professional followers. Boosts brand credibility for B2B outreach.",
+      minQty: 50, maxQty: 10000, wholesalePerK: 5.00, retailPerK: 11.99,
+      features: ["Company & personal pages", "Professional-looking profiles", "Gradual safe delivery", "Boosts B2B credibility", "No password required"],
+    },
+    {
+      catSlug: "linkedin-followers",
+      title: "LinkedIn Personal Profile Followers",
+      description: "Increase your personal LinkedIn follower count to amplify your thought leadership presence.",
+      minQty: 50, maxQty: 5000, wholesalePerK: 6.00, retailPerK: 13.99,
+      features: ["Personal profiles only", "Steady drip delivery", "Looks organic", "Boosts content reach"],
+    },
+
+    // ── LinkedIn Connections ──
+    {
+      catSlug: "linkedin-connections",
+      title: "LinkedIn Connections — 1st Degree",
+      description: "Add real-looking 1st-degree connections to your LinkedIn profile to expand your professional network.",
+      minQty: 20, maxQty: 500, wholesalePerK: 20.00, retailPerK: 44.99,
+      features: ["1st degree connections", "Professional profiles", "Slow natural delivery", "Safe for personal accounts"],
+    },
+
+    // ── LinkedIn Post Likes ──
+    {
+      catSlug: "linkedin-post-likes",
+      title: "LinkedIn Post Likes — Instant",
+      description: "Boost engagement on your LinkedIn posts with fast, high-quality likes from professional accounts.",
+      minQty: 20, maxQty: 5000, wholesalePerK: 2.00, retailPerK: 4.99,
+      features: ["Any public LinkedIn post", "Starts within minutes", "Professional-looking accounts", "Improves algorithm reach"],
+    },
+    {
+      catSlug: "linkedin-post-likes",
+      title: "LinkedIn Article Likes",
+      description: "Increase likes on your LinkedIn articles and newsletters to boost visibility and credibility.",
+      minQty: 10, maxQty: 2000, wholesalePerK: 3.00, retailPerK: 6.99,
+      features: ["LinkedIn articles & newsletters", "Real-looking profiles", "Safe delivery"],
+    },
+
+    // ── LinkedIn Post Views ──
+    {
+      catSlug: "linkedin-post-views",
+      title: "LinkedIn Post Impressions",
+      description: "Increase the impression count on your LinkedIn posts to signal strong content performance.",
+      minQty: 500, maxQty: 100000, wholesalePerK: 0.50, retailPerK: 1.19,
+      features: ["Any public post", "Instant bulk delivery", "Boosts feed distribution", "No password required"],
+    },
+
+    // ── LinkedIn Comments ──
+    {
+      catSlug: "linkedin-comments",
+      title: "LinkedIn Post Comments — Custom",
+      description: "Add relevant, professional-looking comments to your LinkedIn posts for authentic engagement signals.",
+      minQty: 5, maxQty: 200, wholesalePerK: 25.00, retailPerK: 59.99,
+      features: ["Custom comment text available", "Professional tone", "Increases post visibility", "Human-written comments"],
+    },
+
+    // ── Pinterest Followers ──
+    {
+      catSlug: "pinterest-followers",
+      title: "Pinterest Profile Followers",
+      description: "Grow your Pinterest following to boost your profile authority and content distribution.",
+      minQty: 50, maxQty: 20000, wholesalePerK: 1.50, retailPerK: 3.49,
+      features: ["Works on any public profile", "Gradual delivery", "No password required", "Safe for business accounts"],
+    },
+    {
+      catSlug: "pinterest-followers",
+      title: "Pinterest Followers — Premium",
+      description: "High-retention Pinterest followers from active pinners for maximum profile impact.",
+      minQty: 50, maxQty: 5000, wholesalePerK: 4.00, retailPerK: 8.99,
+      features: ["Active Pinterest users", "Higher retention rate", "Natural delivery pace", "Business profiles supported"],
+    },
+
+    // ── Pinterest Board Followers ──
+    {
+      catSlug: "pinterest-board-followers",
+      title: "Pinterest Board Followers",
+      description: "Increase followers on any specific Pinterest board to boost its authority in your niche.",
+      minQty: 50, maxQty: 10000, wholesalePerK: 2.00, retailPerK: 4.49,
+      features: ["Specific board targeting", "Niche-relevant accounts", "Gradual delivery", "Multiple boards supported"],
+    },
+
+    // ── Pinterest Repins ──
+    {
+      catSlug: "pinterest-repins",
+      title: "Pinterest Repins / Saves",
+      description: "Add saves and repins to your Pinterest pins to amplify reach across the platform.",
+      minQty: 50, maxQty: 50000, wholesalePerK: 0.50, retailPerK: 1.29,
+      features: ["Any public pin URL", "Fast delivery", "Boosts pin SEO", "Improves smart feed ranking"],
+    },
+    {
+      catSlug: "pinterest-repins",
+      title: "Pinterest Repins — Targeted Niche",
+      description: "Repins from accounts in your specific niche for maximum relevancy and reach.",
+      minQty: 25, maxQty: 5000, wholesalePerK: 2.50, retailPerK: 5.99,
+      features: ["Niche-matched accounts", "Fashion, food, home & more", "Boosts category ranking", "Safe delivery"],
+    },
+
+    // ── Pinterest Monthly Views ──
+    {
+      catSlug: "pinterest-monthly-views",
+      title: "Pinterest Monthly Viewers Boost",
+      description: "Boost your Pinterest profile's monthly view count to increase credibility and attract brand deals.",
+      minQty: 1000, maxQty: 1000000, wholesalePerK: 0.10, retailPerK: 0.24,
+      features: ["Instant start", "Any profile", "Bulk pricing available", "Algorithm visibility signal"],
+    },
+
+    // ── Snapchat Followers ──
+    {
+      catSlug: "snapchat-followers",
+      title: "Snapchat Followers — Real",
+      description: "Grow your Snapchat friend/subscriber count for increased story views and spotlight reach.",
+      minQty: 50, maxQty: 10000, wholesalePerK: 3.00, retailPerK: 6.99,
+      features: ["Public Snapchat profiles", "Real-looking accounts", "Gradual delivery", "No password required"],
+    },
+    {
+      catSlug: "snapchat-followers",
+      title: "Snapchat Followers — Fast Delivery",
+      description: "Quick follower boost for Snapchat accounts. Great for content creators building initial presence.",
+      minQty: 100, maxQty: 50000, wholesalePerK: 1.00, retailPerK: 2.49,
+      features: ["Starts within minutes", "Up to 50K per order", "Instant social proof", "Refill available"],
+    },
+
+    // ── Snapchat Story Views ──
+    {
+      catSlug: "snapchat-story-views",
+      title: "Snapchat Story Views",
+      description: "Increase your Snapchat story view count to improve visibility in friend feeds.",
+      minQty: 100, maxQty: 100000, wholesalePerK: 0.20, retailPerK: 0.49,
+      features: ["Active story required", "Instant delivery", "Works per story or bulk", "Safe method"],
+    },
+
+    // ── Snapchat Spotlight Views ──
+    {
+      catSlug: "snapchat-spotlight-views",
+      title: "Snapchat Spotlight Views",
+      description: "Boost views on your Snapchat Spotlight videos to improve discovery and viral potential.",
+      minQty: 500, maxQty: 500000, wholesalePerK: 0.15, retailPerK: 0.39,
+      features: ["Spotlight videos only", "Fast delivery", "Boosts Spotlight algorithm", "Viral potential signal"],
+    },
+
+    // ── Twitch Followers ──
+    {
+      catSlug: "twitch-followers",
+      title: "Twitch Channel Followers",
+      description: "Grow your Twitch channel following to unlock affiliate status and boost discoverability.",
+      minQty: 50, maxQty: 20000, wholesalePerK: 2.50, retailPerK: 5.99,
+      features: ["Any public Twitch channel", "Helps reach Affiliate (50 followers)", "Gradual natural delivery", "No password required"],
+    },
+    {
+      catSlug: "twitch-followers",
+      title: "Twitch Followers — Fast Burst",
+      description: "Rapid follower delivery for Twitch channels. Ideal for reaching milestone goals fast.",
+      minQty: 100, maxQty: 10000, wholesalePerK: 1.50, retailPerK: 3.49,
+      features: ["Instant start", "Great for milestone pushes", "Bulk available", "Safe delivery method"],
+    },
+
+    // ── Twitch Live Viewers ──
+    {
+      catSlug: "twitch-live-viewers",
+      title: "Twitch Live Viewers — Concurrent",
+      description: "Add real-looking concurrent viewers to your Twitch stream to improve category rankings.",
+      minQty: 10, maxQty: 1000, wholesalePerK: 15.00, retailPerK: 34.99,
+      features: ["Concurrent live viewers", "Boosts category browse ranking", "Helps reach Partner requirements", "Stable viewer count during stream"],
+    },
+
+    // ── Twitch Channel Views ──
+    {
+      catSlug: "twitch-channel-views",
+      title: "Twitch Channel Total Views",
+      description: "Increase the total view count on your Twitch channel for enhanced credibility.",
+      minQty: 1000, maxQty: 500000, wholesalePerK: 0.30, retailPerK: 0.79,
+      features: ["Channel total views", "Instant delivery", "Helps with affiliate metrics", "No password required"],
+    },
+
+    // ── Twitch Clip Views ──
+    {
+      catSlug: "twitch-clip-views",
+      title: "Twitch Clip Views",
+      description: "Boost views on your best Twitch clips to attract new followers and showcase highlights.",
+      minQty: 500, maxQty: 200000, wholesalePerK: 0.20, retailPerK: 0.49,
+      features: ["Any public clip", "Fast delivery", "Boosts clip discovery", "Great for highlight reels"],
+    },
+
+    // ── Telegram Channel Members ──
+    {
+      catSlug: "telegram-channel-members",
+      title: "Telegram Channel Members",
+      description: "Grow your Telegram channel's subscriber count fast for instant social proof and credibility.",
+      minQty: 100, maxQty: 100000, wholesalePerK: 0.80, retailPerK: 1.99,
+      features: ["Public & private channels", "Fast delivery", "No admin access needed", "Bulk pricing available"],
+    },
+    {
+      catSlug: "telegram-channel-members",
+      title: "Telegram Channel Members — Real Active",
+      description: "Higher quality Telegram members from active accounts for improved channel engagement.",
+      minQty: 100, maxQty: 20000, wholesalePerK: 3.00, retailPerK: 6.99,
+      features: ["Active Telegram accounts", "Lower drop rate", "Gradual delivery", "Real-looking profiles"],
+    },
+
+    // ── Telegram Post Views ──
+    {
+      catSlug: "telegram-post-views",
+      title: "Telegram Post Views",
+      description: "Increase view counts on your Telegram channel posts to signal active readership.",
+      minQty: 500, maxQty: 1000000, wholesalePerK: 0.05, retailPerK: 0.12,
+      features: ["Any public channel post", "Instant delivery", "Up to 1M views", "Lowest price guaranteed"],
+    },
+    {
+      catSlug: "telegram-post-views",
+      title: "Telegram Post Views — Last 10 Posts",
+      description: "Boost views across your last 10 Telegram posts simultaneously for consistent engagement metrics.",
+      minQty: 200, maxQty: 50000, wholesalePerK: 0.08, retailPerK: 0.19,
+      features: ["Distributes across last 10 posts", "Instant bulk delivery", "Consistent engagement appearance"],
+    },
+
+    // ── Telegram Group Members ──
+    {
+      catSlug: "telegram-group-members",
+      title: "Telegram Group Members",
+      description: "Add members to your Telegram group to build community size and attract organic participants.",
+      minQty: 100, maxQty: 50000, wholesalePerK: 1.50, retailPerK: 3.49,
+      features: ["Public groups supported", "Fast delivery", "No admin rights needed", "Great for communities & projects"],
+    },
+
+    // ── Telegram Reactions ──
+    {
+      catSlug: "telegram-reactions",
+      title: "Telegram Post Reactions — Mixed",
+      description: "Add emoji reactions to your Telegram posts for increased engagement and activity signals.",
+      minQty: 100, maxQty: 50000, wholesalePerK: 0.50, retailPerK: 1.19,
+      features: ["Mixed popular emoji reactions", "Any public post", "Instant delivery", "Custom emoji available"],
+    },
+
+    // ── Threads Followers ──
+    {
+      catSlug: "threads-followers",
+      title: "Threads Followers — Fast",
+      description: "Build your Threads following quickly to establish presence on Meta's growing text platform.",
+      minQty: 50, maxQty: 20000, wholesalePerK: 2.00, retailPerK: 4.99,
+      features: ["Public Threads profiles", "Instant start", "Gradual delivery option", "No password required"],
+    },
+    {
+      catSlug: "threads-followers",
+      title: "Threads Followers — High Retention",
+      description: "Premium Threads followers that stick around for long-term audience growth.",
+      minQty: 50, maxQty: 5000, wholesalePerK: 5.00, retailPerK: 11.99,
+      features: ["High retention guarantee", "Real-looking accounts", "Slow natural delivery", "30-day refill warranty"],
+    },
+
+    // ── Threads Likes ──
+    {
+      catSlug: "threads-likes",
+      title: "Threads Post Likes",
+      description: "Boost likes on your Threads posts to improve visibility in follower feeds and explore pages.",
+      minQty: 20, maxQty: 20000, wholesalePerK: 0.60, retailPerK: 1.49,
+      features: ["Any public Threads post", "Fast delivery", "Boosts feed ranking", "No password needed"],
+    },
+
+    // ── Threads Views ──
+    {
+      catSlug: "threads-views",
+      title: "Threads Post Views",
+      description: "Increase view counts on your Threads posts to signal high content reach.",
+      minQty: 500, maxQty: 500000, wholesalePerK: 0.10, retailPerK: 0.24,
+      features: ["Instant bulk delivery", "Any public post", "View count signal for algorithm"],
+    },
+
+    // ── Threads Reposts ──
+    {
+      catSlug: "threads-reposts",
+      title: "Threads Reposts / Shares",
+      description: "Get reposts on your Threads content to amplify reach and trigger viral distribution.",
+      minQty: 10, maxQty: 5000, wholesalePerK: 3.00, retailPerK: 6.99,
+      features: ["Reposts from real-looking accounts", "Viral reach amplifier", "Works on any public thread", "Fast delivery"],
+    },
+
+    // ── Spotify Streams ──
+    {
+      catSlug: "spotify-streams",
+      title: "Spotify Streams — Royalty Eligible",
+      description: "Real Spotify streams from premium listeners that count toward royalty payouts and chart rankings.",
+      minQty: 1000, maxQty: 1000000, wholesalePerK: 2.50, retailPerK: 5.99,
+      features: ["Royalty-eligible streams", "Premium listener accounts", "Gradual natural delivery", "Safe for all genres", "Boosts playlist algorithm"],
+    },
+    {
+      catSlug: "spotify-streams",
+      title: "Spotify Streams — Budget Fast",
+      description: "High-volume, fast Spotify streams for quick chart movement and social proof.",
+      minQty: 5000, maxQty: 5000000, wholesalePerK: 0.80, retailPerK: 1.99,
+      features: ["Fastest delivery", "Up to 5M per order", "Bulk pricing available", "Chart & playlist boost"],
+    },
+
+    // ── Spotify Monthly Listeners ──
+    {
+      catSlug: "spotify-monthly-listeners",
+      title: "Spotify Monthly Listeners",
+      description: "Increase your Spotify artist profile's monthly listener count for better algorithmic discoverability.",
+      minQty: 500, maxQty: 100000, wholesalePerK: 5.00, retailPerK: 11.99,
+      features: ["Artist profile monthly stat", "Gradual increase", "Boosts Discover Weekly algorithm", "Safe, no TOS violations"],
+    },
+
+    // ── Spotify Followers ──
+    {
+      catSlug: "spotify-followers",
+      title: "Spotify Artist Followers",
+      description: "Grow your Spotify artist follower count to unlock better playlist placement and notifications.",
+      minQty: 100, maxQty: 50000, wholesalePerK: 3.00, retailPerK: 6.99,
+      features: ["Artist profile followers", "Gradual delivery", "Triggers follow notifications", "Boosts fan engagement"],
+    },
+    {
+      catSlug: "spotify-followers",
+      title: "Spotify Playlist Followers",
+      description: "Increase followers on your Spotify playlist to attract curators and organic listeners.",
+      minQty: 100, maxQty: 20000, wholesalePerK: 2.00, retailPerK: 4.49,
+      features: ["Any public playlist", "Helps attract curator attention", "Gradual delivery", "Safe method"],
+    },
+
+    // ── Spotify Playlist Saves ──
+    {
+      catSlug: "spotify-playlist-saves",
+      title: "Spotify Playlist Saves / Likes",
+      description: "Boost saves on your Spotify playlist to improve its ranking in search and browse results.",
+      minQty: 100, maxQty: 50000, wholesalePerK: 1.50, retailPerK: 3.49,
+      features: ["Any public playlist", "Fast delivery", "Improves playlist SEO on Spotify", "Bulk pricing available"],
     },
   ];
 
