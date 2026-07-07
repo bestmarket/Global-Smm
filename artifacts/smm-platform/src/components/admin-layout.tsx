@@ -4,7 +4,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { getGetAdminMeQueryKey } from "@workspace/api-client-react";
 import {
   LayoutDashboard, ShoppingCart, Package, Globe, Tag, Server,
-  CreditCard, Search, MessageSquare, LogOut, Zap, Menu, X, Star
+  CreditCard, Search, MessageSquare, LogOut, Zap, Menu, Star,
+  RefreshCw, Clock
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -12,11 +13,13 @@ import { Button } from "@/components/ui/button";
 const NAV_ITEMS = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
+  { href: "/admin/subscriptions", label: "Recurring Orders", icon: RefreshCw },
   { href: "/admin/offers", label: "Offers", icon: Package },
   { href: "/admin/platforms", label: "Platforms", icon: Globe },
   { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/providers", label: "Providers", icon: Server },
+  { href: "/admin/providers", label: "API Providers", icon: Server },
   { href: "/admin/gateways", label: "Gateways", icon: CreditCard },
+  { href: "/admin/cron-jobs", label: "Cron Jobs", icon: Clock },
   { href: "/admin/seo", label: "SEO Pages", icon: Search },
   { href: "/admin/tickets", label: "Support", icon: MessageSquare },
   { href: "/admin/reviews", label: "Reviews", icon: Star },

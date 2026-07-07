@@ -1047,3 +1047,192 @@ export const PaymentWebhookParams = zod.object({
 })
 
 
+/**
+ * @summary List subscriptions (admin)
+ */
+export const ListSubscriptionsQueryParams = zod.object({
+  "status": zod.coerce.string().optional(),
+  "email": zod.coerce.string().optional(),
+  "limit": zod.coerce.number().optional(),
+  "offset": zod.coerce.number().optional()
+})
+
+export const ListSubscriptionsResponse = zod.object({
+  "subscriptions": zod.array(zod.object({
+  "id": zod.number(),
+  "buyerEmail": zod.string(),
+  "offerId": zod.number(),
+  "targetUrl": zod.string(),
+  "quantity": zod.number(),
+  "frequency": zod.string(),
+  "triggerMode": zod.string(),
+  "status": zod.string(),
+  "nextRunAt": zod.string().nullish(),
+  "lastRunAt": zod.string().nullish(),
+  "lastRunStatus": zod.string().nullish(),
+  "totalRuns": zod.number(),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.string()
+})),
+  "total": zod.number()
+})
+
+
+/**
+ * @summary Create a recurring subscription
+ */
+export const CreateSubscriptionBody = zod.object({
+  "buyerEmail": zod.string(),
+  "offerId": zod.number(),
+  "targetUrl": zod.string(),
+  "quantity": zod.number(),
+  "frequency": zod.string().optional(),
+  "triggerMode": zod.string().optional()
+})
+
+
+/**
+ * @summary Get subscription by ID
+ */
+export const GetSubscriptionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetSubscriptionResponse = zod.object({
+  "id": zod.number(),
+  "buyerEmail": zod.string(),
+  "offerId": zod.number(),
+  "targetUrl": zod.string(),
+  "quantity": zod.number(),
+  "frequency": zod.string(),
+  "triggerMode": zod.string(),
+  "status": zod.string(),
+  "nextRunAt": zod.string().nullish(),
+  "lastRunAt": zod.string().nullish(),
+  "lastRunStatus": zod.string().nullish(),
+  "totalRuns": zod.number(),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Update subscription
+ */
+export const UpdateSubscriptionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateSubscriptionBody = zod.object({
+  "status": zod.string().optional(),
+  "frequency": zod.string().optional(),
+  "quantity": zod.number().optional(),
+  "targetUrl": zod.string().optional(),
+  "notes": zod.string().optional()
+})
+
+export const UpdateSubscriptionResponse = zod.object({
+  "id": zod.number(),
+  "buyerEmail": zod.string(),
+  "offerId": zod.number(),
+  "targetUrl": zod.string(),
+  "quantity": zod.number(),
+  "frequency": zod.string(),
+  "triggerMode": zod.string(),
+  "status": zod.string(),
+  "nextRunAt": zod.string().nullish(),
+  "lastRunAt": zod.string().nullish(),
+  "lastRunStatus": zod.string().nullish(),
+  "totalRuns": zod.number(),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete subscription
+ */
+export const DeleteSubscriptionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Manually trigger a subscription run
+ */
+export const TriggerSubscriptionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary List cron jobs (admin)
+ */
+export const ListCronJobsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "jobType": zod.string(),
+  "cronExpression": zod.string(),
+  "isEnabled": zod.boolean(),
+  "lastRunAt": zod.string().nullish(),
+  "lastRunStatus": zod.string().nullish(),
+  "lastRunMessage": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+export const ListCronJobsResponse = zod.array(ListCronJobsResponseItem)
+
+
+/**
+ * @summary Create cron job
+ */
+export const CreateCronJobBody = zod.object({
+  "name": zod.string(),
+  "jobType": zod.string(),
+  "cronExpression": zod.string(),
+  "isEnabled": zod.boolean().optional()
+})
+
+
+/**
+ * @summary Update cron job
+ */
+export const UpdateCronJobParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateCronJobBody = zod.object({
+  "name": zod.string(),
+  "jobType": zod.string(),
+  "cronExpression": zod.string(),
+  "isEnabled": zod.boolean().optional()
+})
+
+export const UpdateCronJobResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "jobType": zod.string(),
+  "cronExpression": zod.string(),
+  "isEnabled": zod.boolean(),
+  "lastRunAt": zod.string().nullish(),
+  "lastRunStatus": zod.string().nullish(),
+  "lastRunMessage": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete cron job
+ */
+export const DeleteCronJobParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Manually trigger a cron job
+ */
+export const TriggerCronJobParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+

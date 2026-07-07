@@ -13,6 +13,8 @@ import dashboardRouter from "./dashboard";
 import freeTrialRouter from "./free-trial";
 import socialRouter from "./social";
 import reviewsRouter from "./reviews";
+import subscriptionsRouter from "./subscriptions";
+import cronJobsRouter from "./cron-jobs";
 
 const router: IRouter = Router();
 
@@ -30,5 +32,7 @@ router.use(dashboardRouter);
 router.use(freeTrialRouter);
 router.use(socialRouter);
 router.use(reviewsRouter);
+router.use(subscriptionsRouter);
+router.use(cronJobsRouter);
 
 export default router;

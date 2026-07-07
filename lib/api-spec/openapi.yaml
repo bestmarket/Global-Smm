@@ -33,6 +33,10 @@ tags:
     description: Free trial
   - name: social
     description: Social profile lookup
+  - name: subscriptions
+    description: Recurring auto-orders
+  - name: cron-jobs
+    description: Scheduled job management
 
 paths:
   /healthz:
@@ -958,6 +962,208 @@ paths:
         "200":
           description: Webhook received
 
+  /subscriptions:
+    get:
+      operationId: listSubscriptions
+      tags: [subscriptions]
+      summary: List subscriptions (admin)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: email
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of subscriptions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionList"
+    post:
+      operationId: createSubscription
+      tags: [subscriptions]
+      summary: Create a recurring subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  /subscriptions/{id}:
+    get:
+      operationId: getSubscription
+      tags: [subscriptions]
+      summary: Get subscription by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Subscription
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+    patch:
+      operationId: updateSubscription
+      tags: [subscriptions]
+      summary: Update subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionPatch"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+    delete:
+      operationId: deleteSubscription
+      tags: [subscriptions]
+      summary: Delete subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /subscriptions/{id}/trigger:
+    post:
+      operationId: triggerSubscription
+      tags: [subscriptions]
+      summary: Manually trigger a subscription run
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Triggered
+
+  /cron-jobs:
+    get:
+      operationId: listCronJobs
+      tags: [cron-jobs]
+      summary: List cron jobs (admin)
+      responses:
+        "200":
+          description: List of cron jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CronJob"
+    post:
+      operationId: createCronJob
+      tags: [cron-jobs]
+      summary: Create cron job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CronJobInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CronJob"
+
+  /cron-jobs/{id}:
+    put:
+      operationId: updateCronJob
+      tags: [cron-jobs]
+      summary: Update cron job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CronJobInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CronJob"
+    delete:
+      operationId: deleteCronJob
+      tags: [cron-jobs]
+      summary: Delete cron job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /cron-jobs/{id}/trigger:
+    post:
+      operationId: triggerCronJob
+      tags: [cron-jobs]
+      summary: Manually trigger a cron job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Triggered
+
 components:
   schemas:
     HealthStatus:
@@ -1463,4 +1669,115 @@ components:
         postCount:
           type: ["integer", "null"]
         verified:
+          type: boolean
+
+    Subscription:
+      type: object
+      required: [id, buyerEmail, offerId, targetUrl, quantity, frequency, triggerMode, status, totalRuns, createdAt]
+      properties:
+        id:
+          type: integer
+        buyerEmail:
+          type: string
+        offerId:
+          type: integer
+        targetUrl:
+          type: string
+        quantity:
+          type: integer
+        frequency:
+          type: string
+        triggerMode:
+          type: string
+        status:
+          type: string
+        nextRunAt:
+          type: ["string", "null"]
+        lastRunAt:
+          type: ["string", "null"]
+        lastRunStatus:
+          type: ["string", "null"]
+        totalRuns:
+          type: integer
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    SubscriptionInput:
+      type: object
+      required: [buyerEmail, offerId, targetUrl, quantity]
+      properties:
+        buyerEmail:
+          type: string
+        offerId:
+          type: integer
+        targetUrl:
+          type: string
+        quantity:
+          type: integer
+        frequency:
+          type: string
+        triggerMode:
+          type: string
+
+    SubscriptionPatch:
+      type: object
+      properties:
+        status:
+          type: string
+        frequency:
+          type: string
+        quantity:
+          type: integer
+        targetUrl:
+          type: string
+        notes:
+          type: string
+
+    SubscriptionList:
+      type: object
+      required: [subscriptions, total]
+      properties:
+        subscriptions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Subscription"
+        total:
+          type: integer
+
+    CronJob:
+      type: object
+      required: [id, name, jobType, cronExpression, isEnabled, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        jobType:
+          type: string
+        cronExpression:
+          type: string
+        isEnabled:
+          type: boolean
+        lastRunAt:
+          type: ["string", "null"]
+        lastRunStatus:
+          type: ["string", "null"]
+        lastRunMessage:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    CronJobInput:
+      type: object
+      required: [name, jobType, cronExpression]
+      properties:
+        name:
+          type: string
+        jobType:
+          type: string
+        cronExpression:
+          type: string
+        isEnabled:
           type: boolean

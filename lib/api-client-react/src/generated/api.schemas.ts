@@ -313,6 +313,71 @@ export interface SocialProfile {
   verified?: boolean;
 }
 
+export interface Subscription {
+  id: number;
+  buyerEmail: string;
+  offerId: number;
+  targetUrl: string;
+  quantity: number;
+  frequency: string;
+  triggerMode: string;
+  status: string;
+  /** @nullable */
+  nextRunAt?: string | null;
+  /** @nullable */
+  lastRunAt?: string | null;
+  /** @nullable */
+  lastRunStatus?: string | null;
+  totalRuns: number;
+  /** @nullable */
+  notes?: string | null;
+  createdAt: string;
+}
+
+export interface SubscriptionInput {
+  buyerEmail: string;
+  offerId: number;
+  targetUrl: string;
+  quantity: number;
+  frequency?: string;
+  triggerMode?: string;
+}
+
+export interface SubscriptionPatch {
+  status?: string;
+  frequency?: string;
+  quantity?: number;
+  targetUrl?: string;
+  notes?: string;
+}
+
+export interface SubscriptionList {
+  subscriptions: Subscription[];
+  total: number;
+}
+
+export interface CronJob {
+  id: number;
+  name: string;
+  jobType: string;
+  cronExpression: string;
+  isEnabled: boolean;
+  /** @nullable */
+  lastRunAt?: string | null;
+  /** @nullable */
+  lastRunStatus?: string | null;
+  /** @nullable */
+  lastRunMessage?: string | null;
+  createdAt: string;
+}
+
+export interface CronJobInput {
+  name: string;
+  jobType: string;
+  cronExpression: string;
+  isEnabled?: boolean;
+}
+
 export type ListCategoriesParams = {
 platformId?: number;
 };
@@ -347,5 +412,12 @@ platform?: string;
 export type GetSocialProfileParams = {
 platform: string;
 username: string;
+};
+
+export type ListSubscriptionsParams = {
+status?: string;
+email?: string;
+limit?: number;
+offset?: number;
 };
 

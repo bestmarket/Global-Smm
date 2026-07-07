@@ -22,6 +22,8 @@ import AdminGateways from "@/pages/admin/gateways";
 import AdminSeo from "@/pages/admin/seo";
 import AdminTickets from "@/pages/admin/tickets";
 import AdminReviews from "@/pages/admin/reviews";
+import AdminSubscriptions from "@/pages/admin/subscriptions";
+import AdminCronJobs from "@/pages/admin/cron-jobs";
 import ReviewsPage from "@/pages/reviews";
 import AdminGuard from "@/components/admin-guard";
 import AdminLayout from "@/components/admin-layout";
@@ -84,6 +86,12 @@ function Router() {
       </Route>
       <Route path="/admin/reviews">
         {() => <AdminRoute><AdminReviews /></AdminRoute>}
+      </Route>
+      <Route path="/admin/subscriptions">
+        {() => <AdminRoute><AdminSubscriptions /></AdminRoute>}
+      </Route>
+      <Route path="/admin/cron-jobs">
+        {() => <AdminRoute><AdminCronJobs /></AdminRoute>}
       </Route>
       <Route component={NotFound} />
     </Switch>
