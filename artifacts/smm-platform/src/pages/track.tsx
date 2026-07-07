@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import PublicNav from "@/components/public-nav";
+import SeoHead from "@/components/seo-head";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.ComponentType<any> }> = {
   pending: { label: "Pending Payment", color: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20", icon: Clock },

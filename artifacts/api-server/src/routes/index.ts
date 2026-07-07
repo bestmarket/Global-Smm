@@ -15,6 +15,7 @@ import socialRouter from "./social";
 import reviewsRouter from "./reviews";
 import subscriptionsRouter from "./subscriptions";
 import cronJobsRouter from "./cron-jobs";
+import analyticsRouter from "./analytics";
 
 const router: IRouter = Router();
 
@@ -34,5 +35,6 @@ router.use(socialRouter);
 router.use(reviewsRouter);
 router.use(subscriptionsRouter);
 router.use(cronJobsRouter);
+router.use(analyticsRouter);
 
 export default router;

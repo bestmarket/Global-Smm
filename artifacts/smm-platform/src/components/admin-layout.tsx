@@ -5,13 +5,14 @@ import { getGetAdminMeQueryKey } from "@workspace/api-client-react";
 import {
   LayoutDashboard, ShoppingCart, Package, Globe, Tag, Server,
   CreditCard, Search, MessageSquare, LogOut, Zap, Menu, Star,
-  RefreshCw, Clock
+  RefreshCw, Clock, TrendingUp
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/analytics", label: "Profit & Margin", icon: TrendingUp },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/subscriptions", label: "Recurring Orders", icon: RefreshCw },
   { href: "/admin/offers", label: "Offers", icon: Package },

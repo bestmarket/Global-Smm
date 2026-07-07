@@ -8,6 +8,7 @@ import {
   SiPinterest, SiSnapchat, SiTwitch, SiTelegram, SiThreads, SiSpotify,
 } from "react-icons/si";
 import PublicNav from "@/components/public-nav";
+import SeoHead from "@/components/seo-head";
 import { useEffect, useState } from "react";
 
 const PLATFORM_CONFIG: Record<string, {

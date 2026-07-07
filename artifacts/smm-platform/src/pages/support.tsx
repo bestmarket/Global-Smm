@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import PublicNav from "@/components/public-nav";
+import SeoHead from "@/components/seo-head";
 
 const schema = z.object({
   buyerEmail: z.string().email("Enter a valid email"),
